@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ukufika Day Care &amp; Pre-school | Learn, Play and Grow</title>
+  <meta name="description" content="Ukufika Day Care &amp; Pre-school in Vosloorus. A welcoming place for children to learn, explore, play and grow.">
+  <meta name="theme-color" content="#244d3a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root { --green: #244d3a; --sage: #a9bfa5; --cream: #f5efe2; --white: #fffcf6; --dark: #242821; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: "DM Sans", sans-serif; background: var(--cream); color: var(--dark); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    :is(a, button):focus-visible { outline: 3px solid #e9b44c; outline-offset: 3px; border-radius: 6px; }
+
+    header { position: absolute; top: 0; left: 0; width: 100%; padding: 25px 6%; display: flex; align-items: center; justify-content: space-between; color: #fff; z-index: 10; }
+    .logo { font-size: clamp(17px, 2vw, 24px); font-weight: 700; letter-spacing: -.03em; }
+    nav { display: flex; align-items: center; gap: clamp(12px, 2.2vw, 30px); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    nav a:not(.button):hover { opacity: .72; }
+
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--green); color: #fff; padding: 15px 25px; border-radius: 50px; transition: transform .25s, background .25s; border: 0; font-weight: 600; }
+    .button:hover { transform: translateY(-3px); background: #183829; }
+    .button.light { background: var(--cream); color: var(--green); }
+    .button.light:hover { background: #fff; }
+
+    .hero { min-height: 100svh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 120px 20px 80px;
+      background: linear-gradient(rgba(15,35,24,.42), rgba(15,35,24,.68)), url("https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=2000&q=85"), #244d3a;
+      background-size: cover; background-position: center; }
+    .hero-content { max-width: 900px; animation: reveal 1.2s ease both; }
+    .hero small { letter-spacing: 4px; text-transform: uppercase; font-size: 12px; }
+    h1 { font-family: "Playfair Display", serif; font-size: clamp(48px, 8vw, 100px); line-height: 1.05; margin: 25px 0; }
+    .hero p { font-size: 18px; line-height: 1.7; max-width: 550px; margin: 0 auto 35px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+
+    section:not(.hero) { padding: 100px 8%; }
+    .section-title { font-family: "Playfair Display", serif; font-size: clamp(35px, 5vw, 55px); margin-bottom: 25px; color: var(--green); }
+
+    .about { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; }
+    .about p { line-height: 1.8; margin-bottom: 25px; }
+    .about img { width: 100%; border-radius: 25px; min-height: 350px; object-fit: cover; background: var(--sage); }
+
+    .programmes { background: var(--white); text-align: center; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 45px; }
+    .card { background: var(--cream); padding: 35px 25px; border-radius: 20px; text-align: left; transition: transform .3s; }
+    .card:hover { transform: translateY(-8px); }
+    .card .icon { width: 54px; height: 54px; border-radius: 16px; background: var(--white); display: grid; place-items: center; margin-bottom: 20px; box-shadow: 0 8px 18px rgba(36,77,58,.12); }
+    .card .icon svg { width: 28px; height: 28px; fill: none; stroke: var(--green); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { color: var(--green); margin-bottom: 15px; font-size: 21px; }
+    .card p { line-height: 1.7; }
+
+    .gallery { text-align: center; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 40px; }
+    .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 18px; transition: transform .4s; background: var(--sage); }
+    .gallery-grid img:hover { transform: scale(1.03); }
+
+    .contact { background: var(--green); color: #fff; text-align: center; }
+    .contact .section-title { color: var(--cream); }
+    .contact p { line-height: 1.8; margin-bottom: 25px; }
+    .contact-details { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin: 28px auto; max-width: 750px; }
+    .contact-details a { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+    .hours { max-width: 500px; margin: 35px auto 0; text-align: left; background: rgba(255,255,255,.08); padding: 24px 28px; border-radius: 18px; }
+    .hours h3 { text-align: center; margin-bottom: 15px; font-family: "Playfair Display", serif; font-size: 25px; }
+    .hours-row { display: flex; justify-content: space-between; gap: 20px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 14px; }
+    .hours-row:last-child { border-bottom: 0; }
+
+    footer { background: #183829; color: #fff; text-align: center; padding: 25px; font-size: 13px; line-height: 1.8; }
+
+    @keyframes reveal { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 820px) {
+      header { padding: 20px; }
+      nav { gap: 12px; }
+      nav a:not(.contact-link) { display: none; }
+      .logo { font-size: 18px; }
+      .hero p { font-size: 16px; }
+      section:not(.hero) { padding: 70px 6%; }
+      .about { grid-template-columns: 1fr; gap: 30px; }
+      .cards { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid img { height: 180px; }
+      .hours { padding: 20px; }
+      .hours-row { font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a href="#home" class="logo" aria-label="Ukufika Day Care &amp; Pre-school home">Ukufika Day Care &amp; Pre-school</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#programmes">Programmes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="button light contact-link">Enquire Now</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <small>Welcome to Ukufika Day Care &amp; Pre-school</small>
+        <h1>Little minds.<br>Big possibilities.</h1>
+        <p>A place where children learn, explore, discover and grow.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="button">Enquire About a Visit <span aria-hidden="true">→</span></a>
+          <a href="tel:+27848015417" class="button light">Call +27 84 801 5417</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div>
+        <h2 class="section-title">A Place to Grow Together.</h2>
+        <p>Welcome to Ukufika Day Care &amp; Pre-school, located in Vosloorus. We aim to offer a welcoming place where little ones can learn, play, explore and develop.</p>
+        <p>Contact the creche to confirm programme details and availability.</p>
+        <a href="#programmes" class="button">Discover Our Programmes</a>
+      </div>
+      <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1000&q=85" alt="Outdoor nature and learning inspiration" loading="lazy">
+    </section>
+
+    <section class="programmes" id="programmes">
+      <h2 class="section-title">Learning Through Discovery.</h2>
+      <p>Every day is an opportunity to learn something new.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div>
+          <h3>Early Learning</h3>
+          <p>Early literacy, numeracy and learning through play.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2 0-1.5-1-1.7-1-3 0-1 .8-2 2-2h2.5A3.5 3.5 0 0 0 21 10.5C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></div>
+          <h3>Creative Discovery</h3>
+          <p>Exploring imagination through art, music and creative activities.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 5.5 5 5.5c0 4 2.5 6.5 7 6.5z"/><path d="M12 14c0-3 2.2-5 6-5 0 3.2-2 5-6 5z"/></svg></div>
+          <h3>Growing Together</h3>
+          <p>Building confidence, friendships and social skills.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <h2 class="section-title">Little Moments, Big Memories.</h2>
+      <p>A glimpse into an early learning environment.</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=700&q=85" alt="Early childhood play activity" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=700&q=85" alt="Children's learning activity" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=700&q=85" alt="Outdoor nature scene" loading="lazy">
+      </div>
+      <p style="margin-top:18px;font-size:13px;opacity:.75">Photos shown are illustrative placeholders. Replace them with school-approved photographs.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">Let's Begin Their Journey.</h2>
+      <p>Would you like to learn more about Ukufika Day Care &amp; Pre-school or arrange a visit? Please get in touch.</p>
+
+      <div class="contact-details">
+        <span>10879 Ukufika Street, Ext 14, Vosloorus, 1475</span>
+        <a href="tel:+27848015417">+27 84 801 5417</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=10879+Ukufika+Street%2C+Ext+14%2C+Vosloorus%2C+1475" target="_blank" rel="noopener">View location on Google Maps</a>
+        <a href="https://www.facebook.com/p/Ukufika-Day-Care-Pre-school-100064674164563/" target="_blank" rel="noopener">Find us on Facebook</a>
+      </div>
+
+      <div class="contact-actions">
+        <a href="https://wa.me/27848015417?text=Hello%20Ukufika%20Day%20Care%20and%20Pre%20School%2C%20I%20would%20like%20to%20enquire%20about%20your%20creche." class="button light" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a href="tel:+27848015417" class="button light">Call now</a>
+      </div>
+
+      <div class="hours" aria-label="Opening hours">
+        <h3>Opening Hours</h3>
+        <div class="hours-row"><span>Monday</span><span>6:00 am – 4:00 pm</span></div>
+        <div class="hours-row"><span>Tuesday</span><span>6:00 am – 4:00 pm</span></div>
+        <div class="hours-row"><span>Wednesday</span><span>6:00 am – 4:00 pm</span></div>
+        <div class="hours-row"><span>Thursday</span><span>6:00 am – 4:00 pm</span></div>
+        <div class="hours-row"><span>Friday</span><span>6:00 am – 3:00 pm</span></div>
+        <div class="hours-row"><span>Saturday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Ukufika Day Care &amp; Pre-school. All rights reserved.<br>
+    Concept redesign — built as a demo.
+  </footer>
+
+</body>
+</html>
